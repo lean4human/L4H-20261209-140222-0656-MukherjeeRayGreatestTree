@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The order and leaf count fix a class of finite trees up to isomorphism. Relabeling preserves membership and every coefficient, so the separate vertex types give the same comparisons.",
+      "clause": "tree-class",
+      "conclusion": "The matching cardinalities and leaf counts restrict the whole comparison to the class of trees denoted Tₙ,ₚ in the paper.",
+      "definitions": "SimpleGraph represents loopless undirected adjacency, IsTree requires connectivity and acyclicity, and Fintype.card measures the number of vertices.",
+      "dependencies": "Mathlib supplies SimpleGraph, IsTree and Fintype.card. The frozen leaf count supplies the other numerical condition on both trees.",
+      "hypotheses": "The candidate satisfies all three class conditions explicitly. The comparison requires the same conditions on U before applying its coefficient inequality.",
+      "nonvacuity": "For p ≥ 5 and every n ≥ p + 1, start with the p-leaf star and subdivide one edge n − (p + 1) times. This produces a tree in the class.",
+      "quantifiers": "Both the proposed greatest tree and every comparison tree range over finite vertex types. Their order n and leaf count p are shared.",
+      "scope_and_credit": "Section 2, p. 4, defines Tₙ,ₚ by order and number of pendant vertices. Sections 5.2 and 6 refer to that same class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A vertex of degree zero or of degree two fails the equality to one. The degree is computed in the whole tree, independent of any forcing set.",
+      "clause": "leaf-count",
+      "conclusion": "Requiring this count to equal p selects exactly the trees with p pendant vertices in the paper's notation.",
+      "definitions": "The inner Nat.card is the degree of v in a finite simple graph. The outer Nat.card counts all degree-one vertices.",
+      "dependencies": "The count uses SimpleGraph.Adj and finite subtype cardinalities. Its mathematical meaning is independent of the forcing construction.",
+      "hypotheses": "Both applications of leaf count in the target are on vertex types with a Fintype instance, making both subtype cardinalities finite.",
+      "nonvacuity": "A star with p ≥ 5 has p vertices of degree one, and subdividing an edge adds just a vertex of degree two.",
+      "quantifiers": "The outer subtype ranges over every vertex v and the inner subtype ranges over every vertex w adjacent to v.",
+      "scope_and_credit": "The definition of a pendant vertex comes from §2, p. 3. The count p(Γ) appears in the same section on p. 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With no initially colored vertex, the empty set is closed. With every vertex initially colored, every superset already contains every vertex.",
+      "clause": "zero-forcing",
+      "conclusion": "Every saturated superset of S contains each legally reachable vertex by induction. Conversely, on a finite graph a maximal sequence of new colorings ends in a closed superset, which the Lean condition forces to be the whole graph.",
+      "definitions": "For a candidate new color w, the antecedent marks u and all its neighbors other than w as already colored. The consequent colors w.",
+      "dependencies": "This closure is expressed using adjacency and set inclusion. Finiteness ensures that a sequence of strict additions reaches a closed set after finitely many steps.",
+      "hypotheses": "A genuine new step has w outside the current colored set, in which case the adjacency and other-neighbor conditions give exactly one uncolored neighbor. If w is already colored the closure conclusion already holds.",
+      "nonvacuity": "The whole vertex set is always zero forcing. On a nonempty graph an empty initial set fails the closure criterion by taking B empty.",
+      "quantifiers": "Lean quantifies over every B containing S and closed under all possible forces u to w, then requires every vertex v to belong to B.",
+      "scope_and_credit": "The unique-uncolored-neighbor rule and the requirement to color all vertices come from the abstract and §1, pp. 1–2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a nonempty tree, S empty cannot force the tree. A singleton has a connected induced graph and contributes only if it can force the rest.",
+      "clause": "connected-forcing",
+      "conclusion": "The two conjuncts select exactly the connected zero forcing sets that enter the source polynomial.",
+      "definitions": "SimpleGraph.induce restricts the graph to the vertices of S using all edges they inherit. The second conjunct expresses zero forcing in G.",
+      "dependencies": "This definition uses Mathlib's induced graph and connectedness predicates together with the frozen zero forcing predicate.",
+      "hypotheses": "The candidate set must induce a connected subgraph before the coloring process. The coloring process operates on the ambient graph.",
+      "nonvacuity": "The full vertex set of any tree in the class induces the entire connected tree and already colors it, so it satisfies both conjuncts.",
+      "quantifiers": "For each finite seed set S, both the induced connectivity condition and the whole-graph forcing condition are evaluated.",
+      "scope_and_credit": "The abstract and §1, pp. 1–2, give the conjunction of zero forcing and induced connectivity as the definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If k exceeds the order then no subset has that size. For k = 0 the only candidate is empty and cannot force a nonempty tree.",
+      "clause": "coefficient-count",
+      "conclusion": "Taking the cardinality of the filtered set gives Z_C(G;k), the single coefficient attached to exponent k in the paper.",
+      "definitions": "At type Finset V, Finset.univ enumerates the subsets. The filter imposes cardinality k and the connected-forcing predicate.",
+      "dependencies": "Mathlib.Data.Fintype.Powerset supplies the Fintype of finite vertex subsets. The filter applies the frozen connected-forcing definition.",
+      "hypotheses": "The vertex Fintype makes the set enumeration finite. A subset contributes exactly when it has k distinct vertices and satisfies both forcing requirements.",
+      "nonvacuity": "At k = n, the entire n-vertex tree is the unique possible subset, and its connectivity and forcing give coefficient one.",
+      "quantifiers": "For each graph G on a finite vertex type and each natural degree k, the filter considers every finite subset of vertices once.",
+      "scope_and_credit": "Section 2, p. 4, defines the collection and its cardinality with no prescribed vertices by taking the prescribed set empty.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The claim includes p = 5 and n = N. The finite class may be empty at small n, and the threshold can always be increased to p + 1.",
+      "clause": "eventual-quantifiers",
+      "conclusion": "The no-greatest-tree assertion is required for every n beyond one threshold for the fixed p.",
+      "definitions": "The two counts p and n are natural numbers. A signed integer threshold in the source gives the same eventual property after replacing it by its maximum with zero.",
+      "dependencies": "This clause uses only the natural number order and the logical quantifiers already present in the frozen proposition.",
+      "hypotheses": "The lower bounds p ≥ 5 and n ≥ N are both inclusive. N is chosen before n and before either tree is selected.",
+      "nonvacuity": "For any proposed N there are arbitrarily large n ≥ max(N,p + 1), and a subdivided p-leaf star exists at every such order.",
+      "quantifiers": "The leaf count p is universal, the threshold N is existential inside that quantifier, and all orders n at or above N are then universal.",
+      "scope_and_credit": "The source is the opening sentence of Conjecture 6.1, §6, p. 24. The choice of a least valid threshold is a separate follow-up recorded in the archive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = n both coefficients equal one. For k = 0 and k > n both are zero, so only degrees from 1 to n can obstruct domination.",
+      "clause": "no-greatest",
+      "conclusion": "The forbidden object is a tree simultaneously attaining all coefficient maxima. A competitor with coefficient T strictly less than coefficient U at one k contradicts the universal comparison.",
+      "definitions": "The order compares connected zero forcing coefficients at equal degrees. U is on the left and T on the right, so an alleged greatest tree must dominate every U.",
+      "dependencies": "The target comparison depends on the frozen connected-forcing coefficient and the frozen tree-class membership tests. The pinned upstream strict inequality is used in Solution.lean.",
+      "hypotheses": "Both trees have the same order n and leaf count p. The claim holds only after the eventual threshold for p has been met.",
+      "nonvacuity": "For every n ≥ p + 1 the class is inhabited. Since each coefficient is taken on a finite vertex set, the condition tests whether one actual tree realizes the bounds for every degree.",
+      "quantifiers": "Lean negates the existence of a single candidate T that satisfies the inequality for every U in the class and every degree k.",
+      "scope_and_credit": "Conjecture 6.1, p. 24, uses “no unique tree”; the opening of §5.2, p. 16, explicitly says “there is no tree” satisfying these inequalities. The frozen target adopts that explicit reading.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty seed set cannot color a nonempty tree. A size above n cannot be attained by any subset, and degree n counts the full vertex set once.",
+      "clause": "degree-range",
+      "conclusion": "On these trees, the inequalities for k outside 1 through n reduce to zero ≤ zero. Thus both degree ranges express the same domination.",
+      "definitions": "The coefficient definition counts only subsets of exact size k and requires each subset to force the whole graph and induce a connected subgraph.",
+      "dependencies": "The argument uses finite subset cardinality and the zero forcing closure with the empty colored set. It needs only facts about the frozen definitions.",
+      "hypotheses": "The comparison trees both have n vertices and p ≥ 5 leaves. In particular the vertex types of trees satisfying these premises are nonempty.",
+      "nonvacuity": "The range 1 through n is nonempty for every tree under consideration and includes the degree n coefficient, which is exactly one.",
+      "quantifiers": "The paper's comparison is for 1 ≤ k ≤ n. The frozen universal quantifier over natural k adds degree zero and degrees above n.",
+      "scope_and_credit": "The source coefficient count is in §2, p. 4, and the bounded comparison appears in §5.2, p. 16. The README makes the extension to all natural degrees explicit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7f395bb8dbfd375038994846fd400c199678e6ff151ed2fe18556193c5ae5da8",
+  "repository": "lean4human/L4H-20261209-140222-0656-MukherjeeRayGreatestTree",
+  "reviewer_operation": "site-review-Uhv30gL_3fPWm-XkH0hEoT2e7iZ8XhRa5U2PZxe1vlQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The eight clauses cover the finite tree class, degree-one leaves, the color change rule, induced connectivity, coefficient counts, the order of the p, N and n quantifiers, the negated greatest-tree comparison and the extension of its degree range. The first assertion on p. 24 is read with the explicit absence of a dominating tree on p. 16 and with the definitions on pp. 1–4. The separately stated p. 25 trend about incomparable maximal elements is outside the frozen excerpt. The paper credits Mukherjee and Ray with the conjecture and examples, and the sufficient threshold and complete proof of the frozen assertion come from the pinned TrureTuring theorem.",
+  "source_digest": "65c57faee6f4aa816ecaced25b50c7aa4ce6892f9b45056785c4a84487b22bf2",
+  "target_id": "proposition"
+}
