@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-140222-0656-MukherjeeRayGreatestTree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For natural numbers \\(n\\) and \\(p\\), let \\(\\mathcal T_{n,p}\\) be the class of finite trees with \\(n\\) vertices and \\(p\\) leaves. For a tree \\(T\\), write \\(Z_C(T;k)\\) for the number of its connected zero forcing sets of size \\(k\\).\n\nFor every \\(p\\ge 5\\), there exists an integer \\(N\\) depending only on \\(p\\) such that, for every \\(n\\ge N\\), there is no tree \\(T\\in\\mathcal T_{n,p}\\) satisfying\n\\[\nZ_C(U;k)\\le Z_C(T;k)\\qquad\\text{for every }U\\in\\mathcal T_{n,p}\\text{ and }1\\le k\\le n.\n\\]",
+          "title": "Eventual absence of a coefficientwise greatest tree (Mukherjee–Ray, Conjecture 6.1)",
+          "value": "The conjecture asks whether a single tree can attain every sharp coefficient bound simultaneously when the leaf count is fixed and the order is sufficiently large."
+        },
+        "zh": {
+          "statement": "对自然数 \\(n,p\\)，记 \\(\\mathcal T_{n,p}\\) 为有 \\(n\\) 个顶点和 \\(p\\) 个叶的有限树所成的类。对树 \\(T\\)，记 \\(Z_C(T;k)\\) 为 \\(T\\) 中大小为 \\(k\\) 的连通零迫集的个数。\n\n对每个 \\(p\\ge 5\\)，存在只依赖于 \\(p\\) 的整数 \\(N\\)，使得对每个 \\(n\\ge N\\)，都不存在满足下式的树 \\(T\\in\\mathcal T_{n,p}\\)：\n\\[\nZ_C(U;k)\\le Z_C(T;k)\\qquad\\text{对所有 }U\\in\\mathcal T_{n,p}\\text{ 和 }1\\le k\\le n.\n\\]",
+          "title": "充分大阶数下不存在逐系数最大的树（Mukherjee–Ray，猜想 6.1）",
+          "value": "这个猜想考察叶数固定且树的阶数充分大时，各次数的系数最优上界能否由同一棵树同时达到。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sanjay Mukherjee",
+          "Papi Ray"
+        ],
+        "locator": "arXiv:2611.10985v2, §6, Conjecture 6.1, first sentence (printed p. 24), interpreted in the coefficientwise form explicitly stated at the start of §5.2 (p. 16).",
+        "path": "README.md",
+        "prior_credit": "Mukherjee and Ray give examples with five and eight leaves in §5.2. The TrureTuring contributors prove in GreatestTreeObstruction.result that for p ≥ 5 and n ≥ p·binom(p, 2) + 1, every tree in the class has a competitor of the same order and leaf count with a strictly larger coefficient at some degree.",
+        "revision": "90eaa9c7ade3315cad80a9f5520df3a732b36c08",
+        "sha256": "65c57faee6f4aa816ecaced25b50c7aa4ce6892f9b45056785c4a84487b22bf2"
+      },
+      "state": "preparing",
+      "target_digest": "92216636086f40b5267e71ad109a980acc0121339c2b070d725d64d6bd88bf10"
+    }
+  }
 }
