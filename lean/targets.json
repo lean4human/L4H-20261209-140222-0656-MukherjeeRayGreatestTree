@@ -24,6 +24,30 @@
           "value": "这个猜想考察叶数固定且树的阶数充分大时，各次数的系数最优上界能否由同一棵树同时达到。"
         }
       },
+      "review": {
+        "boundary_cases": "The comparison includes p = 5 and n = N. The empty seed set cannot force a nonempty tree, and k > n cannot be a seed-set size. The whole vertex set contributes one at degree n.",
+        "correspondence": {
+          "conclusion": "There is no tree T in the class for which every competitor U has coefficient U at most coefficient T at each degree. The frozen proposition expresses this as the negation of a single existential candidate.",
+          "correspondence": "Degree zero and degrees above n yield zero on both trees. A natural threshold suffices for the source’s integer threshold because n is natural. Every tree can be represented on a finite vertex type and these conditions are invariant under relabeling.",
+          "definitions": "Leaves are degree-one vertices. The Lean forcing predicate describes saturation under exactly the paper’s color change rule on a finite graph. The seed set induces a connected subgraph, and filtering all subsets by size gives the coefficient.",
+          "hypotheses": "The candidate and each competitor must be finite simple trees with n vertices and p leaves. The threshold N can depend on p, and all n ≥ N are included for every p ≥ 5.",
+          "reviewer": "site-review-Uhv30gL_3fPWm-XkH0hEoT2e7iZ8XhRa5U2PZxe1vlQ",
+          "scope": "The frozen target covers the first assertion in §6, Conjecture 6.1, p. 24, with the reading of domination stated in §5.2, p. 16. The p. 25 trend about incomparable maximal elements and Problems 6.2–6.4 are separate questions.",
+          "source_statement": "In arXiv:2611.10985v2, Conjecture 6.1 on p. 24 poses the eventual assertion for each p ≥ 5. The opening of §5.2 on p. 16 explicitly states its comparison as the absence of a tree dominating all trees of the same order and leaf count."
+        },
+        "dependencies": "The frozen target uses Mathlib definitions for simple graphs, trees, induced connectedness and finite subsets. The candidate proof imports the separately pinned TrureTuring obstruction, which returns a competitor of the same order and leaf count with a strictly larger coefficient.",
+        "domains": "The counts p, n, k and the threshold N are natural numbers. Candidates and competitors are simple trees on independent finite vertex types. Seed sets are finite subsets of the corresponding ambient vertex type.",
+        "evidence": {
+          "audit_sha256": "2f22dd761c9a51174ed1d1a406f5d63a9f67ca0f787ad00676e30e346291b966",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7f395bb8dbfd375038994846fd400c199678e6ff151ed2fe18556193c5ae5da8"
+        },
+        "nonvacuity": "For each p ≥ 5 and every n ≥ p + 1, a star with p leaves subdivided on one edge has n vertices and p leaves. Such trees exist at arbitrarily large orders past any fixed threshold.",
+        "preparer": "site-publication-90eaa9c7ade3315cad80a9f5520df3a732b36c08",
+        "reviewer": "site-review-Uhv30gL_3fPWm-XkH0hEoT2e7iZ8XhRa5U2PZxe1vlQ",
+        "source_sha256": "65c57faee6f4aa816ecaced25b50c7aa4ce6892f9b45056785c4a84487b22bf2",
+        "target_digest": "92216636086f40b5267e71ad109a980acc0121339c2b070d725d64d6bd88bf10"
+      },
       "source": {
         "authors": [
           "Sanjay Mukherjee",
@@ -35,7 +59,7 @@
         "revision": "90eaa9c7ade3315cad80a9f5520df3a732b36c08",
         "sha256": "65c57faee6f4aa816ecaced25b50c7aa4ce6892f9b45056785c4a84487b22bf2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "92216636086f40b5267e71ad109a980acc0121339c2b070d725d64d6bd88bf10"
     }
   }
