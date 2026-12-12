@@ -14,14 +14,18 @@ private theorem mukherjeeRayGreatestTreeIsZeroForcing_iff {V : Type*}
   · intro h v
     refine h {x | Black G S x} ?_ ?_ v
     · intro x hx
-      exact Black.init hx
+      change Black G S x
+      constructor
+      exact hx
     · intro u w hu huw hrest
       exact Black.force hu huw hrest
   · intro h B hS hstep v
     have hv : Black G S v := h v
-    induction hv with
-    | init hv => exact hS hv
-    | force hu huw hrest ihu ihrest => exact hstep _ _ ihu huw ihrest
+    induction hv
+    case force hu huw hrest ihu ihrest =>
+      exact hstep _ _ ihu huw ihrest
+    rename_i hseed
+    exact hS hseed
 
 private theorem mukherjeeRayGreatestTreeCoefficient_eq {V : Type*} [Fintype V]
     (G : SimpleGraph V) (k : ℕ) :
